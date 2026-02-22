@@ -53,7 +53,7 @@ SEMTS is a modern, full-stack web application designed for the Metropolitan Cult
 ### 2. Application Setup
 1. Clone the repository:
    ```bash
-   git clone https://github.com/abdhurrahman360/SEMTS.git
+   git clone https://github.com/abdhurrahmanashfar/Smart-Event-Management-Ticketing-System.git
    ```
 2. Open `appsettings.json` and update the `DefaultConnection` string with your server name:
    ```json
