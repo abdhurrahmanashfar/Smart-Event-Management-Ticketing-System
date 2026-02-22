@@ -1,0 +1,57 @@
+@model IEnumerable<SEMTS.Models.Event>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero-section">
+    <div class="overlay">
+        <h1>Metropolitan Cultural Council</h1>
+        <p>Connecting our community through the power of Arts, Sports, and Culture.</p>
+        <div class="cta-buttons">
+            <a asp-controller="Events" asp-action="Index" class="btn-main">Explore Events</a>
+            @if (Context.Session.GetString("UserEmail") == null)
+            {
+                <a asp-controller="Account" asp-action="Register" class="btn-outline">Join as Member</a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="container section">
+    <h2 class="section-title">Upcoming Highlights</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="icon">🎵</div>
+            <h3>Music & Concerts</h3>
+            <p>From jazz nights to pop festivals, experience live music in the heart of the city.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🎭</div>
+            <h3>Theatre Arts</h3>
+            <p>Modern plays, classic dramas, and spectacular musicals at the Riverside.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">⚽</div>
+            <h3>Sports Matches</h3>
+            <p>Cheer for your local team in charity matches and inter-school tournaments.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hero-section { 
+        background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1200&q=80');
+        background-size: cover; background-position: center; height: 500px; display: flex; align-items: center; justify-content: center; color: white; text-align: center; border-radius: 0 0 50px 50px;
+    }
+    .hero-section h1 { font-size: 3.5rem; margin-bottom: 20px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+    .btn-main { background: #e67e22; color: white; padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 1.1rem; margin: 10px; transition: 0.3s; }
+    .btn-main:hover { background: #d35400; transform: scale(1.05); }
+    .btn-outline { border: 2px solid white; color: white; padding: 13px 28px; border-radius: 30px; text-decoration: none; font-weight: bold; margin: 10px; transition: 0.3s; }
+    .btn-outline:hover { background: white; color: #333; }
+    .section { padding: 80px 20px; }
+    .section-title { text-align: center; font-size: 2.5rem; color: #2c3e50; margin-bottom: 50px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+    .feature-card { background: white; padding: 40px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.3s; }
+    .feature-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+    .feature-card .icon { font-size: 3rem; margin-bottom: 20px; }
+</style>

@@ -1,0 +1,67 @@
+@model SEMTS.Models.BookingLine
+@{
+    ViewData["Title"] = "Book Tickets";
+}
+
+<div class="container section animate-fade">
+    <div class="booking-form-wrapper">
+        <div class="booking-header">
+            <h1>Book Your Tickets</h1>
+            <p>You are booking for Event ID: @ViewBag.EventID</p>
+        </div>
+
+        <form asp-action="Create" method="post" class="modern-form">
+            <input type="hidden" name="EventID" value="@ViewBag.EventID" />
+            
+            <div class="form-group">
+                <label>Select Seat Type</label>
+                <select name="SeatTypeID" class="form-control" id="seatType" onchange="calculateTotal()">
+                    <option value="1" data-price="1.0">Standard</option>
+                    <option value="2" data-price="2.0">VIP (+100%)</option>
+                    <option value="3" data-price="0.8">Balcony (-20%)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Quantity</label>
+                <input type="number" name="Quantity" class="form-control" value="1" min="1" max="10" id="quantity" onchange="calculateTotal()" />
+            </div>
+
+            <div class="total-display">
+                <h3>Total Amount: <span id="totalDisplay">$0.00</span></h3>
+                <input type="hidden" name="LineTotal" id="lineTotal" value="0" />
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Confirm Booking</button>
+                <a asp-controller="Events" asp-action="Index" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function calculateTotal() {
+        const basePrice = 50.0; // Simplified for demo, in production pull from model
+        const qty = document.getElementById('quantity').value;
+        const multiplier = document.getElementById('seatType').options[document.getElementById('seatType').selectedIndex].dataset.price;
+        const total = basePrice * qty * multiplier;
+        document.getElementById('totalDisplay').innerText = '$' + total.toFixed(2);
+        document.getElementById('lineTotal').value = total.toFixed(2);
+    }
+    window.onload = calculateTotal;
+</script>
+
+<style>
+    .booking-form-wrapper { max-width: 600px; margin: auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+    .booking-header { border-bottom: 2px solid #eee; margin-bottom: 30px; padding-bottom: 10px; }
+    .booking-header h1 { color: #2c3e50; margin-bottom: 5px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #34495e; }
+    .form-control { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+    .total-display { background: #e8f4fd; padding: 20px; border-radius: 10px; margin-bottom: 30px; text-align: center; }
+    .total-display h3 { margin: 0; color: #1c4e7d; }
+    .btn-submit { display: block; width: 100%; background: #27ae60; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
+    .btn-submit:hover { background: #219150; }
+    .btn-cancel { display: block; text-align: center; margin-top: 15px; text-decoration: none; color: #7f8c8d; }
+</style>

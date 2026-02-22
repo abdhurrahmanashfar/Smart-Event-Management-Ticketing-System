@@ -1,0 +1,45 @@
+@model SEMTS.Models.Member
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Join the Cultural Council</h2>
+        <p>Register as a member to access premium tickets and leave reviews.</p>
+        
+        <form asp-action="Register" method="post" class="auth-form">
+            <div class="form-row">
+                <input asp-for="FirstName" placeholder="First Name" />
+                <input asp-for="LastName" placeholder="Last Name" />
+            </div>
+            <input asp-for="Email" placeholder="Email Address" />
+            <input asp-for="Password" type="password" placeholder="Create Password" />
+            <input asp-for="Phone" placeholder="Phone Number (Optional)" />
+            
+            <div class="preferences-box">
+                <label>Event Preferences:</label>
+                <div class="checks">
+                    <label><input type="checkbox" name="prefs" value="Music"> Music</label>
+                    <label><input type="checkbox" name="prefs" value="Theatre"> Theatre</label>
+                    <label><input type="checkbox" name="prefs" value="Sports"> Sports</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-auth">Register Now</button>
+        </form>
+        <p class="switch-link">Already a member? <a asp-action="Login">Sign In</a></p>
+    </div>
+</div>
+
+<style>
+    .auth-container { background: #f4f7f6; min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 50px 20px; }
+    .auth-card { background: white; width: 100%; max-width: 500px; padding: 40px; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+    .auth-card h2 { color: #2c3e50; text-align: center; margin-bottom: 10px; }
+    .auth-card p { text-align: center; color: #7f8c8d; margin-bottom: 30px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    .preferences-box { margin: 20px 0; background: #f9f9f9; padding: 15px; border-radius: 8px; }
+    .checks { display: flex; justify-content: space-around; margin-top: 10px; }
+    .btn-auth { width: 100%; background: #3498db; color: white; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+    .btn-auth:hover { background: #2980b9; }
+    .switch-link { margin-top: 20px; font-size: 0.9rem; }
+    .switch-link a { color: #3498db; text-decoration: none; font-weight: bold; }
+</style>

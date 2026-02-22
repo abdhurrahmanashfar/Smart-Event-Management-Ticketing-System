@@ -1,0 +1,86 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var inquiries = (IEnumerable<dynamic>)ViewBag.Inquiries;
+    var report = (IEnumerable<dynamic>)ViewBag.CapacityReport;
+}
+
+<div class="container section animate-fade">
+    <h1 class="admin-title">Admin Management System</h1>
+    
+    <div class="admin-grid">
+        <!-- Inquiry Management Section -->
+        <div class="admin-card">
+            <h3>📩 Guest Inquiry Management</h3>
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Guest</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var inq in inquiries)
+                        {
+                            <tr>
+                                <td><strong>@inq.GuestName</strong><br/><small>@inq.GuestEmail</small></td>
+                                <td>@inq.Subject</td>
+                                <td>@inq.InquiryDate.ToShortDateString()</td>
+                                <td><button class="btn-view" onclick="alert('Message: @inq.Message')">Read</button></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Capacity Report Section (Query 4) -->
+        <div class="admin-card">
+            <h3>📊 Venue Capacity Report</h3>
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Sold/Cap</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in report)
+                        {
+                            <tr>
+                                <td>@item.Title</td>
+                                <td>@item.TicketsSold / @item.Capacity</td>
+                                <td>
+                                    <span class="status-badge @(item.Status.Replace(" ", "-").ToLower())">
+                                        @item.Status
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .admin-title { color: var(--primary-blue); border-bottom: 3px solid var(--accent-orange); display: inline-block; margin-bottom: 40px; }
+    .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .admin-card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+    .admin-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    .admin-table th, .admin-table td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+    .admin-table th { background: #f8f9fa; color: #1c4e7d; }
+    .btn-view { border: 1px solid #3498db; background: transparent; color: #3498db; padding: 5px 10px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+    .btn-view:hover { background: #3498db; color: white; }
+    
+    .status-badge { padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+    .available { background: #d4edda; color: #155724; }
+    .near-capacity { background: #fff3cd; color: #856404; }
+    .full { background: #f8d7da; color: #721c24; }
+    .table-responsive { overflow-x: auto; }
+</style>

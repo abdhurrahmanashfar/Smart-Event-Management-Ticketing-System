@@ -1,0 +1,26 @@
+## [Visual Studio]
+.vs/
+
+## [Build folders]
+bin/
+obj/
+publish/
+
+## [Configuration]
+appsettings.Development.json
+
+## [User-specific files]
+*.user
+*.userosscache
+*.sln.doccache
+
+## [Temporary files]
+*.tmp
+*.log
+.gemini/
+brain/
+
+## [Archives]
+*.zip
+*.7z
+*.rar

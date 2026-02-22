@@ -1,0 +1,82 @@
+@model SEMTS.Models.Event
+@{
+    bool isMember = ViewBag.IsMember ?? false;
+}
+
+<div class="container section">
+    <div class="details-layout">
+        <div class="details-content">
+            <span class="badge">@Model.Category.Name</span>
+            <h1>@Model.Title</h1>
+            <p class="event-meta">📅 @Model.EventDate.ToString("f") | 📍 @Model.Venue.Name</p>
+            
+            <div class="description-box">
+                <h3>About Event</h3>
+                <p>@Model.Description</p>
+            </div>
+
+            @if (isMember)
+            {
+                <div class="member-info animate-fade">
+                    <h3>Ticket Pricing</h3>
+                    <table class="pricing-table">
+                        <tr><td>Standard Seating</td><td>$@Model.BasePrice</td></tr>
+                        <tr><td>VIP Front Row</td><td>$@(Model.BasePrice * 2)</td></tr>
+                        <tr><td>Balcony Level</td><td>$@(Model.BasePrice * 0.8m)</td></tr>
+                    </table>
+                    <a asp-controller="Bookings" asp-action="Create" asp-route-eventId="@Model.EventID" class="btn-book">Book Tickets Now</a>
+                </div>
+            }
+            else
+            {
+                <div class="guest-notice">
+                    <p><strong>Availability:</strong> @Model.Status</p>
+                    <p class="hint">Register as a member to view seat details and book tickets.</p>
+                    <a asp-controller="Account" asp-action="Register" class="btn-register-cta">Create Account</a>
+                </div>
+            }
+        </div>
+        
+        <div class="reviews-sidebar">
+            <h3>Recent Reviews</h3>
+            <div class="review-list">
+                @if (ViewBag.Reviews != null && ((IEnumerable<SEMTS.Models.Review>)ViewBag.Reviews).Any())
+                {
+                    foreach (var review in (IEnumerable<SEMTS.Models.Review>)ViewBag.Reviews)
+                    {
+                        <div class="review-item">
+                            <div class="stars">@string.Concat(Enumerable.Repeat("★", review.Rating))@string.Concat(Enumerable.Repeat("☆", 5 - review.Rating))</div>
+                            <p>"@review.Comment"</p>
+                            <small>- @review.Member.FirstName @review.Member.LastName.Substring(0, 1).</small>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="hint">No reviews yet for this event.</p>
+                }
+            </div>
+            @if (isMember)
+            {
+                <button class="btn-review-outline">Submit Your Review</button>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .details-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 50px; }
+    .badge { background: #3498db; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; text-transform: uppercase; }
+    h1 { font-size: 3rem; color: #2c3e50; margin: 15px 0; }
+    .event-meta { color: #7f8c8d; font-size: 1.1rem; margin-bottom: 30px; }
+    .description-box { line-height: 1.8; color: #34495e; margin-bottom: 40px; }
+    .member-info { background: #f9f9f9; padding: 30px; border-radius: 15px; border-left: 5px solid #27ae60; }
+    .pricing-table { width: 100%; margin: 20px 0; border-collapse: collapse; }
+    .pricing-table td { padding: 10px 0; border-bottom: 1px solid #ddd; }
+    .btn-book { display: inline-block; background: #27ae60; color: white; padding: 15px 40px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 20px; }
+    .guest-notice { background: #fff3cd; padding: 30px; border-radius: 15px; color: #856404; }
+    .btn-register-cta { display: inline-block; background: #856404; color: white; padding: 12px 25px; border-radius: 8px; text-decoration: none; margin-top: 15px; }
+    .reviews-sidebar { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    .review-item { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+    .stars { color: #f1c40f; margin-bottom: 5px; }
+</style>

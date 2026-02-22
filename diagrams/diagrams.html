@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oracle SQL Developer Data Modeler - SEMTS Design</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                'primaryColor': '#fff9c4', // Light yellow for entity background
+                'primaryTextColor': '#000',
+                'primaryBorderColor': '#1c4e7d', // Dark blue border
+                'lineColor': '#1c4e7d', // Dark blue relationship lines
+                'secondaryColor': '#e1f5fe',
+                'tertiaryColor': '#fff'
+            },
+            er: {
+                useMaxWidth: true,
+                fontSize: 14,
+                entityPadding: 15
+            }
+        });
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        .header-panel {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tool-title {
+            font-weight: bold;
+            color: #1c4e7d;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #1c4e7d;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .metadata {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 1.2em;
+            color: #1c4e7d;
+            margin-top: 30px;
+            background: #e8f4fd;
+            padding: 8px 12px;
+            border-left: 4px solid #1c4e7d;
+        }
+
+        .diagram-container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            background: #fff;
+            margin-top: 10px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+            overflow: auto;
+        }
+
+        .oracle-watermark {
+            text-align: right;
+            font-size: 0.75em;
+            color: #bbb;
+            margin-top: 10px;
+        }
+
+        /* Customize Mermaid internal styling via CSS for more precision */
+        .mermaid .entityBox {
+            fill: #fff9c4 !important;
+            stroke: #1c4e7d !important;
+            stroke-width: 1.5px !important;
+        }
+
+        .mermaid .entityLabel {
+            font-family: Arial, sans-serif !important;
+            font-weight: bold !important;
+            fill: #1c4e7d !important;
+        }
+
+        .mermaid .relationshipLine {
+            stroke: #1c4e7d !important;
+            stroke-width: 1.2px !important;
+        }
+
+        .mermaid .attributeBox {
+            fill: #ffffff !important;
+            stroke: #1c4e7d !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header-panel">
+        <div>
+            <span class="tool-title">Oracle SQL Developer Data Modeler 23.1</span><br>
+            Design: SEMTS_v1.0 | Connection: Local_Oracle_Express
+        </div>
+        <div style="text-align: right;">
+            Date: 22-Feb-2026<br>
+            Notation: Crow's Foot
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Smart Event Management & Ticketing System (SEMTS)</h1>
+        <div class="metadata">Logical Data Model - Exported Physical Schema</div>
+
+        <h2>Relational Model - Entity Relationship Diagram</h2>
+        <div class="diagram-container">
+            <pre class="mermaid">
+erDiagram
+    CATEGORY ||--o{ EVENT : "contains"
+    VENUE ||--o{ EVENT : "hosts"
+    EVENT ||--o{ BOOKING_LINE : "has"
+    EVENT ||--o{ REVIEW : "receives"
+    MEMBER ||--o{ BOOKING : "makes"
+    MEMBER ||--o{ REVIEW : "writes"
+    MEMBER ||--o{ MEMBER_PREFERENCE : "has"
+    CATEGORY ||--o{ MEMBER_PREFERENCE : "is selected as"
+    BOOKING ||--o{ BOOKING_LINE : "contains"
+    SEAT_TYPE ||--o{ BOOKING_LINE : "defines"
+    GUEST ||--o{ INQUIRY : "sends"
+
+    MEMBER {
+        int MemberID PK
+        string FirstName
+        string LastName
+        string Email
+        string Password
+        string Phone
+        datetime JoinDate
+    }
+
+    CATEGORY {
+        int CategoryID PK
+        string Name
+        string Description
+    }
+
+    VENUE {
+        int VenueID PK
+        string Name
+        string Address
+        int Capacity
+    }
+
+    EVENT {
+        int EventID PK
+        int CategoryID FK
+        int VenueID FK
+        string Title
+        string Description
+        datetime EventDate
+        decimal BasePrice
+        string Status
+    }
+
+    BOOKING {
+        int BookingID PK
+        int MemberID FK
+        datetime BookingDate
+        decimal TotalAmount
+    }
+
+    BOOKING_LINE {
+        int BookingLineID PK
+        int BookingID FK
+        int EventID FK
+        int SeatTypeID FK
+        int Quantity
+        decimal LineTotal
+    }
+
+    SEAT_TYPE {
+        int SeatTypeID PK
+        string Name
+        decimal PriceMultiplier
+    }
+
+    REVIEW {
+        int ReviewID PK
+        int MemberID FK
+        int EventID FK
+        int Rating
+        string Comment
+        datetime ReviewDate
+    }
+
+    INQUIRY {
+        int InquiryID PK
+        string GuestName
+        string GuestEmail
+        string Subject
+        string Message
+        datetime InquiryDate
+    }
+
+    MEMBER_PREFERENCE {
+        int PreferenceID PK
+        int MemberID FK
+        int CategoryID FK
+    }
+            </pre>
+            <div class="oracle-watermark">SEMTS_DESIGN.dmd | Page 1 of 2</div>
+        </div>
+
+        <h2>Relational Model - Physical DDL Diagram</h2>
+        <div class="diagram-container">
+            <div
+                style="font-family: 'Courier New', Courier, monospace; font-size: 0.8em; margin-bottom: 20px; background: #f9f9f9; padding: 10px; border: 1px dashed #ccc;">
+                -- Oracle SQL Developer Data Modeler - Physical Export<br>
+                -- Database: Oracle 21c<br>
+                -- Schema: SEMTS_ADMIN
+            </div>
+            <pre class="mermaid">
+erDiagram
+    CATEGORIES ||--o{ EVENTS : "FK_CATEGORIES"
+    VENUES ||--o{ EVENTS : "FK_VENUES"
+    EVENTS ||--o{ BOOKING_LINES : "FK_EVENTS"
+    EVENTS ||--o{ REVIEWS : "FK_EV_REV"
+    MEMBERS ||--o{ BOOKINGS : "FK_MEMBERS"
+    MEMBERS ||--o{ REVIEWS : "FK_MEM_REV"
+    MEMBERS ||--o{ MEMBER_PREFERENCES : "FK_MEM_PREF"
+    CATEGORIES ||--o{ MEMBER_PREFERENCES : "FK_CAT_PREF"
+    BOOKINGS ||--o{ BOOKING_LINES : "FK_BOOKINGS"
+    SEAT_TYPES ||--o{ BOOKING_LINES : "FK_SEAT_TYPES"
+
+    MEMBERS {
+        NUMBER MemberID PK
+        VARCHAR2_50 FirstName
+        VARCHAR2_50 LastName
+        VARCHAR2_100 Email UK
+        VARCHAR2_255 Password
+        VARCHAR2_20 Phone
+        TIMESTAMP JoinDate
+    }
+
+    CATEGORIES {
+        NUMBER CategoryID PK
+        VARCHAR2_50 Name UK
+        VARCHAR2_255 Description
+    }
+
+    VENUES {
+        NUMBER VenueID PK
+        VARCHAR2_100 Name
+        VARCHAR2_255 Address
+        NUMBER Capacity
+    }
+
+    EVENTS {
+        NUMBER EventID PK
+        NUMBER CategoryID FK
+        NUMBER VenueID FK
+        VARCHAR2_100 Title
+        CLOB Description
+        TIMESTAMP EventDate
+        NUMBER_10_2 BasePrice
+        VARCHAR2_20 Status
+    }
+
+    BOOKINGS {
+        NUMBER BookingID PK
+        NUMBER MemberID FK
+        TIMESTAMP BookingDate
+        NUMBER_10_2 TotalAmount
+    }
+
+    BOOKING_LINES {
+        NUMBER LineID PK
+        NUMBER BookingID FK
+        NUMBER EventID FK
+        NUMBER SeatTypeID FK
+        NUMBER Quantity
+        NUMBER_10_2 LineTotal
+    }
+
+    SEAT_TYPES {
+        NUMBER SeatTypeID PK
+        VARCHAR2_20 Name
+        NUMBER_5_2 Multiplier
+    }
+
+    REVIEWS {
+        NUMBER ReviewID PK
+        NUMBER MemberID FK
+        NUMBER EventID FK
+        NUMBER_1 Rating
+        CLOB Comment
+        TIMESTAMP ReviewDate
+    }
+
+    INQUIRIES {
+        NUMBER InquiryID PK
+        VARCHAR2_100 GuestName
+        VARCHAR2_100 GuestEmail
+        VARCHAR2_100 Subject
+        CLOB Message
+        TIMESTAMP InquiryDate
+    }
+
+    MEMBER_PREFERENCES {
+        NUMBER PreferenceID PK
+        NUMBER MemberID FK
+        NUMBER CategoryID FK
+    }
+            </pre>
+            <div class="oracle-watermark">SEMTS_DESIGN.dmd | Page 2 of 2</div>
+        </div>
+
+        <h2>Logical Flow - Use Case View</h2>
+        <div class="diagram-container">
+            <pre class="mermaid">
+graph LR
+    subgraph Users
+        G[Guest]
+        M[Member]
+    end
+
+    subgraph "SEMTS System Boundary"
+        UC1((Browse Events))
+        UC2((View Reviews))
+        UC3((Register as Member))
+        UC4((Send Inquiry))
+        UC5((Search with Filters))
+        UC6((Book Tickets))
+        UC7((Submit Review))
+        UC8((Login))
+        UC9((Manage Preferences))
+    end
+
+    G --> UC1
+    G --> UC2
+    G --> UC3
+    G --> UC4
+    G --> UC5
+
+    M --> UC1
+    M --> UC2
+    M --> UC5
+    M --> UC6
+    M --> UC7
+    M --> UC8
+    M --> UC9
+            </pre>
+        </div>
+
+        <h2>System Component Architecture</h2>
+        <div class="diagram-container">
+            <pre class="mermaid">
+graph TD
+    User((User)) -->|Browser| UI[ASP.NET MVC Web Interface]
+    UI -->|Controller| Logic[Business Logic Layer]
+    Logic -->|EF Core / SQL| DB[(SQL Server DB)]
+    Logic -->|Identity| Auth[Auth System]
+    
+    subgraph "Data Storage"
+        DB
+    end
+
+    subgraph "Web Application"
+        UI
+        Logic
+        Auth
+    end
+            </pre>
+        </div>
+    </div>
+</body>
+
+</html>

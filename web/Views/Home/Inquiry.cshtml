@@ -1,0 +1,35 @@
+@model SEMTS.Models.Inquiry
+
+<div class="container section">
+    <div class="inquiry-layout">
+        <div class="inquiry-info">
+            <h1>Contact Us</h1>
+            <p>Have a question about upcoming events or membership? Our team is here to help.</p>
+            <div class="contact-methods">
+                <p>📍 123 Culture Way, City Center</p>
+                <p>📞 +1 (555) 000-1111</p>
+                <p>📧 info@culturalcouncil.org</p>
+            </div>
+        </div>
+
+        <div class="inquiry-form-card">
+            <form asp-action="Inquiry" method="post">
+                <input asp-for="GuestName" placeholder="Your Name" />
+                <input asp-for="GuestEmail" placeholder="Your Email" />
+                <input asp-for="Subject" placeholder="Subject" />
+                <textarea asp-for="Message" placeholder="How can we help?" rows="5"></textarea>
+                <button type="submit" class="btn-inquiry">Send Message</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .inquiry-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 40px 0; }
+    h1 { font-size: 3rem; color: #2c3e50; margin-bottom: 20px; }
+    .inquiry-info p { font-size: 1.1rem; color: #7f8c8d; line-height: 1.6; }
+    .contact-methods { margin-top: 40px; font-weight: bold; color: #34495e; }
+    .inquiry-form-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.05); }
+    input, textarea { width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #eee; border-radius: 10px; background: #fbfbfb; font-family: inherit; }
+    .btn-inquiry { width: 100%; background: #3498db; color: white; padding: 15px; border: none; border-radius: 10px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+</style>
